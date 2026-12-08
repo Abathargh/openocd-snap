@@ -1,4 +1,4 @@
-From 8c1bb5c2921b134b8a2a26b4bdd9521647feaacf Mon Sep 17 00:00:00 2001
+From 592412242e8c294113463f20192266641e14b5f2 Mon Sep 17 00:00:00 2001
 From: t <a@b>
 Date: Thu, 5 Nov 2026 13:23:31 +0100
 Subject: [PATCH] tcl: add STM32 target/board configs from STMicroelectronics
@@ -25,7 +25,7 @@ Subject: [PATCH] tcl: add STM32 target/board configs from STMicroelectronics
 
 diff --git a/tcl/board/st_nucleo_h5.cfg b/tcl/board/st_nucleo_h5.cfg
 new file mode 100644
-index 000000000..b0dcfa7a9
+index 00000000..b0dcfa7a
 --- /dev/null
 +++ b/tcl/board/st_nucleo_h5.cfg
 @@ -0,0 +1,13 @@
@@ -44,7 +44,7 @@ index 000000000..b0dcfa7a9
 +reset_config srst_only srst_nogate
 diff --git a/tcl/target/stm32c5x.cfg b/tcl/target/stm32c5x.cfg
 new file mode 100644
-index 000000000..03bce02b1
+index 00000000..03bce02b
 --- /dev/null
 +++ b/tcl/target/stm32c5x.cfg
 @@ -0,0 +1,157 @@
@@ -207,7 +207,7 @@ index 000000000..03bce02b1
 +
 diff --git a/tcl/target/stm32h5x.cfg b/tcl/target/stm32h5x.cfg
 new file mode 100644
-index 000000000..b9e67c604
+index 00000000..21cd35ea
 --- /dev/null
 +++ b/tcl/target/stm32h5x.cfg
 @@ -0,0 +1,351 @@
@@ -564,7 +564,7 @@ index 000000000..b9e67c604
 +}
 diff --git a/tcl/target/stm32h7rx.cfg b/tcl/target/stm32h7rx.cfg
 new file mode 100644
-index 000000000..329f1e914
+index 00000000..329f1e91
 --- /dev/null
 +++ b/tcl/target/stm32h7rx.cfg
 @@ -0,0 +1,164 @@
@@ -733,7 +733,7 @@ index 000000000..329f1e914
 +	stm32h7x_mmw $used_target $reg_addr $setbits $clearbits
 +}
 diff --git a/tcl/target/stm32u3x.cfg b/tcl/target/stm32u3x.cfg
-index 47c68935e..87e9a9506 100644
+index 47c68935..87e9a950 100644
 --- a/tcl/target/stm32u3x.cfg
 +++ b/tcl/target/stm32u3x.cfg
 @@ -18,33 +18,61 @@ source [find target/stm32x5x_common.cfg]
@@ -821,7 +821,7 @@ index 47c68935e..87e9a9506 100644
  	config_voltage_range
  }
 diff --git a/tcl/target/stm32u5x.cfg b/tcl/target/stm32u5x.cfg
-index 44b51e2b6..2c0699778 100644
+index 44b51e2b..2c069977 100644
 --- a/tcl/target/stm32u5x.cfg
 +++ b/tcl/target/stm32u5x.cfg
 @@ -51,7 +51,8 @@ proc stm32u5x_clock_config {} {
@@ -837,7 +837,7 @@ index 44b51e2b6..2c0699778 100644
  }
 diff --git a/tcl/target/stm32v8x.cfg b/tcl/target/stm32v8x.cfg
 new file mode 100644
-index 000000000..e67323638
+index 00000000..e6732363
 --- /dev/null
 +++ b/tcl/target/stm32v8x.cfg
 @@ -0,0 +1,119 @@
@@ -961,7 +961,7 @@ index 000000000..e67323638
 +    }
 +}
 diff --git a/tcl/target/stm32wba5x.cfg b/tcl/target/stm32wba5x.cfg
-index 5db0f0c56..1e862de06 100644
+index 8d8b5231..db67589b 100644
 --- a/tcl/target/stm32wba5x.cfg
 +++ b/tcl/target/stm32wba5x.cfg
 @@ -30,7 +30,7 @@ if { [info exists CPUTAPID] } {
@@ -975,7 +975,7 @@ index 5db0f0c56..1e862de06 100644
  
 diff --git a/tcl/target/stm32wl4x.cfg b/tcl/target/stm32wl4x.cfg
 new file mode 100644
-index 000000000..d8d36290c
+index 00000000..d8d36290
 --- /dev/null
 +++ b/tcl/target/stm32wl4x.cfg
 @@ -0,0 +1,86 @@
@@ -1066,7 +1066,7 @@ index 000000000..d8d36290c
 +
 +$_CHIPNAME.tpiu configure -event pre-enable "_proc_pre_enable_$_CHIPNAME.tpiu $_TARGETNAME"
 diff --git a/tcl/target/stm32x5x_common.cfg b/tcl/target/stm32x5x_common.cfg
-index bfdf43822..08ae2131b 100644
+index da8cd965..ca536d4a 100644
 --- a/tcl/target/stm32x5x_common.cfg
 +++ b/tcl/target/stm32x5x_common.cfg
 @@ -1,13 +1,37 @@
@@ -1139,7 +1139,7 @@ index bfdf43822..08ae2131b 100644
  
  # create sec/ns flash and otp memories (sizes will be probed)
  flash bank $_CHIPNAME.flash_ns      stm32l4x 0x08000000 0 0 0 $_TARGETNAME
-@@ -88,37 +110,76 @@ proc stm32x5x_ahb_ap_secure_access {} {
+@@ -83,37 +105,76 @@ proc stm32x5x_ahb_ap_secure_access {} {
  	}
  }
  
@@ -1240,7 +1240,7 @@ index bfdf43822..08ae2131b 100644
  
  $_TARGETNAME configure -event reset-start {
  	# Reset clock is MSI (4 MHz)
-@@ -126,6 +187,8 @@ $_TARGETNAME configure -event reset-start {
+@@ -121,6 +182,8 @@ $_TARGETNAME configure -event reset-start {
  }
  
  $_TARGETNAME configure -event examine-end {
@@ -1249,7 +1249,7 @@ index bfdf43822..08ae2131b 100644
  	# DBGMCU_CR |= DBG_STANDBY | DBG_STOP
  	mmw 0xE0044004 0x00000006 0
  
-@@ -135,25 +198,7 @@ $_TARGETNAME configure -event examine-end {
+@@ -130,25 +193,7 @@ $_TARGETNAME configure -event examine-end {
  }
  
  $_TARGETNAME configure -event halted {
@@ -1276,6 +1276,3 @@ index bfdf43822..08ae2131b 100644
  }
  
  tpiu create $_CHIPNAME.tpiu -dap $_CHIPNAME.dap -ap-num 0 -baseaddr 0xE0040000
--- 
-2.53.0
-

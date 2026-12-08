@@ -1,4 +1,4 @@
-From 24da374c67e180ad01b3b18bf61b3352e57952e3 Mon Sep 17 00:00:00 2001
+From a4b6704332b20161684ad30cb010249104e6dcee Mon Sep 17 00:00:00 2001
 From: Weijie Gao <Weijie.Gao@mediatek.com>
 Date: Fri, 3 Mar 2023 17:12:22 +0800
 Subject: [PATCH] target/aarch64: enable/disable mmu new commands
@@ -24,7 +24,7 @@ Signed-off-by: Weijie Gao <Weijie.Gao@mediatek.com>
  1 file changed, 39 insertions(+), 5 deletions(-)
 
 diff --git a/src/target/aarch64.c b/src/target/aarch64.c
-index 1796db4fa..6a12b767f 100644
+index 1796db4f..6a12b767 100644
 --- a/src/target/aarch64.c
 +++ b/src/target/aarch64.c
 @@ -120,7 +120,7 @@ static int aarch64_restore_system_control_reg(struct target *target)
@@ -134,6 +134,3 @@ index 1796db4fa..6a12b767f 100644
  	{
  		.chain = smp_command_handlers,
  	},
--- 
-2.53.0
-

@@ -1,4 +1,4 @@
-From 0dd88df9172192e354939ee8e6ae80a37a58e675 Mon Sep 17 00:00:00 2001
+From 07f182bb9682703782c95594be84a02bcf41112a Mon Sep 17 00:00:00 2001
 From: MicBiso <michele.bisogno.ct@renesas.com>
 Date: Tue, 7 May 2024 16:34:37 +0200
 Subject: [PATCH] tcl/target/renesas_rz: add hwthread and coreid
@@ -14,7 +14,7 @@ Signed-off-by: MicBiso <michele.bisogno.ct@renesas.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/tcl/target/renesas_rz.cfg b/tcl/target/renesas_rz.cfg
-index 10f8fb975..586f59a7b 100644
+index 10f8fb97..586f59a7 100644
 --- a/tcl/target/renesas_rz.cfg
 +++ b/tcl/target/renesas_rz.cfg
 @@ -162,7 +162,7 @@ proc setup_a5x {core_name dbgbase ctibase num boot} {
@@ -26,6 +26,3 @@ index 10f8fb975..586f59a7b 100644
  		if { $_core > 0 || $boot == 0 } {
  			$_TARGETNAME configure -defer-examine
  		}
--- 
-2.53.0
-

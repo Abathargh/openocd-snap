@@ -9,7 +9,9 @@ upstream but deemed necessary for hardware enablement of newer devices.
 
 This is achieved through vendoring some patches which are stored under:
 - `patches/stm/`, ported from STMicroelectronics `openocd-cubeide-r7` branch 
-  of their fork.
+  of their fork (STM32 target/board configs, `stm32h5x` flash driver, updated
+  `stm32l4x`/`stm32h7x`/`bluenrg-x`). The `stldr` flash driver is now part of
+  upstream OpenOCD and is no longer carried.
 - `patches/renesas/`, ported from `renesas-rz/rzg_openocd`.
 
 Everything is compiled into one binary, with snap omponents `stm32` and 
@@ -51,4 +53,3 @@ sudo openocd -f board/arduino_ventuno_q.cfg \
 
 GPL-2.0-or-later, same as OpenOCD. The snap ships OpenOCD's `COPYING` and 
 `LICENSES/` under `usr/share/doc/openocd/`.
-
