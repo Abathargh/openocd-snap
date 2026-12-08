@@ -51,7 +51,7 @@ parts:
     # Pinned for both channels. To make edge follow upstream HEAD later, replace
     # this line with `source-branch: master`; `scripts/openocd-snap.sh pin <ref>`
     # re-pins (it checks that the patches still apply first).
-    source-commit: 84432339e4d72633b303227a8c74d0ef82664e5e
+    source-commit: eda6152ee2ebcb9260ac08222cca48bfa235a4c9
     source-depth: 0
     build-packages:
       - git

@@ -6,30 +6,29 @@ stm:
   - file: 0001-tcl-add-STM32-target-board-configs-from-STMicroelect.patch
     origin: STMicroelectronics/OpenOCD openocd-cubeide-r7 (ported)
     status: carried
-    tested_base: 84432339e4d72633b303227a8c74d0ef82664e5e
-  - file: 0002-doc-document-STM32H5x-and-stldr-flash-drivers-from-S.patch
-    origin: STMicroelectronics/OpenOCD openocd-cubeide-r7 (ported)
+    tested_base: eda6152ee2ebcb9260ac08222cca48bfa235a4c9
+  - file: 0002-flash-add-stm32h5x-driver-update-stm32l4x-h7x-bluenr.patch
+    origin: STMicroelectronics/OpenOCD openocd-cubeide-r7 (ported; takes STM's stm32l4x, stm32h7x, bluenrg-x wholesale; stldr part dropped, upstream as e83d622b)
     status: carried
-    tested_base: 84432339e4d72633b303227a8c74d0ef82664e5e
-  - file: 0003-flash-add-stm32h5x-and-stldr-drivers-update-stm32l4x.patch
-    origin: STMicroelectronics/OpenOCD openocd-cubeide-r7 (ported; takes STM's stm32l4x, stm32h7x, bluenrg-x wholesale)
-    status: carried
-    tested_base: 84432339e4d72633b303227a8c74d0ef82664e5e
+    tested_base: eda6152ee2ebcb9260ac08222cca48bfa235a4c9
 
 renesas:
   - file: 0001-target-aarch64-MRS-MSR-support-for-system-register-a.patch
     origin: renesas-rz/rzg_openocd 0002-target-aarch64-MRS-MSR...
     status: carried
-    tested_base: 84432339e4d72633b303227a8c74d0ef82664e5e
+    tested_base: eda6152ee2ebcb9260ac08222cca48bfa235a4c9
   - file: 0002-target-aarch64-enable-disable-mmu-new-commands.patch
     origin: renesas-rz/rzg_openocd 0003-...
     status: carried
-    tested_base: 84432339e4d72633b303227a8c74d0ef82664e5e
+    tested_base: eda6152ee2ebcb9260ac08222cca48bfa235a4c9
   - file: 0003-tcl-target-renesas_rz-add-hwthread-and-coreid.patch
     origin: renesas-rz/rzg_openocd 0005-...
     status: carried
-    tested_base: 84432339e4d72633b303227a8c74d0ef82664e5e
+    tested_base: eda6152ee2ebcb9260ac08222cca48bfa235a4c9
 
 # Not carried: Renesas 0001 (renesas_rz.cfg rename/V2L/G3S) and 0004 (icache invalidate) are
-# upstream; STM cortex_a, cache, watchpoint-API, target events and stlink changes conflict with
-# current upstream and are intentionally skipped.
+# upstream; STM stldr flash driver is upstream (e83d622b "flash/nor: support STM32CubeProgrammer
+# flashloader aka stldr", incl. its doc section and replacements.h ELF types); STM doc patch
+# (former 0002: titlepage removal = branding, write-buffer/read-buffer target events = target-event
+# feature not carried, stldr doc = upstream) dropped; STM cortex_a, cache, watchpoint-API,
+# target events and stlink changes conflict with current upstream and are intentionally skipped.

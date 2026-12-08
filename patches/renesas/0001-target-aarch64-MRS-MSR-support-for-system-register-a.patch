@@ -1,4 +1,4 @@
-From 0cb6331a2dc9be4d90d9ed43aa502f066303131f Mon Sep 17 00:00:00 2001
+From 6f47d90a5c97f50d2873b0aa90f97147ce623d51 Mon Sep 17 00:00:00 2001
 From: Mete Balci <metebalci@gmail.com>
 Date: Sat, 30 Mar 2019 11:36:24 +0100
 Subject: [PATCH] target/aarch64: MRS/MSR support for system register access
@@ -34,10 +34,10 @@ Signed-off-by: Peter Collingbourne <pcc@google.com>
  3 files changed, 202 insertions(+), 2 deletions(-)
 
 diff --git a/doc/openocd.texi b/doc/openocd.texi
-index cd86900c9..4139d9e95 100644
+index 79cdd80e..ac3513d1 100644
 --- a/doc/openocd.texi
 +++ b/doc/openocd.texi
-@@ -11656,6 +11656,16 @@ Consider using a newer version of gdb if you want to enable pauth feature.
+@@ -11749,6 +11749,16 @@ Consider using a newer version of gdb if you want to enable pauth feature.
  The default configuration is @option{off}.
  @end deffn
  
@@ -55,7 +55,7 @@ index cd86900c9..4139d9e95 100644
  @section EnSilica eSi-RISC Architecture
  
 diff --git a/src/target/aarch64.c b/src/target/aarch64.c
-index b334a5b18..1796db4fa 100644
+index b334a5b1..1796db4f 100644
 --- a/src/target/aarch64.c
 +++ b/src/target/aarch64.c
 @@ -3126,6 +3126,182 @@ COMMAND_HANDLER(aarch64_mask_interrupts_command)
@@ -263,7 +263,7 @@ index b334a5b18..1796db4fa 100644
  		.chain = smp_command_handlers,
  	},
 diff --git a/src/target/armv8_opcodes.h b/src/target/armv8_opcodes.h
-index 9f18e94d2..dcfdecbbb 100644
+index 9f18e94d..dcfdecbb 100644
 --- a/src/target/armv8_opcodes.h
 +++ b/src/target/armv8_opcodes.h
 @@ -131,10 +131,10 @@
@@ -279,6 +279,3 @@ index 9f18e94d2..dcfdecbbb 100644
  /* ARM V8 Move immediate to process state field. */
  #define ARMV8_MSR_IM(op1, crm, op2) \
  	(0xd500401f | ((op1) << 16)  | ((crm) << 8) | ((op2) << 5))
--- 
-2.53.0
-
