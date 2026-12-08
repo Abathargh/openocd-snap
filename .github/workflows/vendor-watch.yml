@@ -1,0 +1,93 @@
+name: vendor-watch
+
+# Agentic check of the STM/Renesas forks; opens a draft PR for human review.
+# Requires: secret OPENROUTER_API_KEY, and Settings > Actions > General >
+# "Allow GitHub Actions to create and approve pull requests".
+#
+# Two jobs on purpose: `watch` runs the LLM and builds untrusted code but is read-only
+# and has no write token; `publish` has write access but runs no LLM and no vendor code,
+# it only re-validates and pushes the bundle produced by `watch`.
+on:
+  workflow_dispatch:
+    inputs:
+      max_steps:
+        description: Agent step budget
+        type: number
+        default: 80
+      open_pr:
+        description: Push the branch and open a draft PR
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency: vendor-watch
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    outputs:
+      has_changes: ${{ steps.bundle.outputs.has_changes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install OpenOCD build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential autoconf automake \
+            libtool pkg-config texinfo libusb-1.0-0-dev libhidapi-dev libftdi1-dev
+      - name: Install openrouter
+        run: python3 -m venv .venv && .venv/bin/pip install "openrouter==1.3.253"
+      - name: Run the vendor watch agent
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL || 'anthropic/claude-opus-5.5' }}
+          MAX_STEPS: ${{ inputs.max_steps || 80 }}
+        run: .venv/bin/python scripts/vendor_watch.py --max-steps "$MAX_STEPS"
+      - name: Detect result bundle
+        id: bundle
+        run: |
+          if [ -f .cache/result/changes.diff ]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload result bundle
+        if: steps.bundle.outputs.has_changes == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: vendor-watch-result
+          path: .cache/result/
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vendor-watch-report
+          path: .cache/reports/
+          if-no-files-found: ignore
+
+  publish:
+    needs: watch
+    if: >-
+      needs.watch.outputs.has_changes == 'true' &&
+      inputs.open_pr
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: vendor-watch-result
+          path: result
+      - name: Validate bundle, push branch and open draft PR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/vendor_watch.py --publish result
